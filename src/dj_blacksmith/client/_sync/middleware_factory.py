@@ -33,7 +33,7 @@ class SyncForwardHeaderFactoryBuilder(SyncAbstractMiddlewareFactoryBuilder):
     def __call__(self, request: HttpRequest) -> SyncHTTPAddHeadersMiddleware:
         headers: dict[str, str] = {}
         for hdr in self.headers:
-            val: str = request.headers.get(hdr, "")  # type: ignore
+            val: str = request.headers.get(hdr, "")
             if val:
                 headers[hdr] = val
         return SyncHTTPAddHeadersMiddleware(headers)

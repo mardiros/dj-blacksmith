@@ -14,11 +14,11 @@ from blacksmith import (
     SyncPrometheusMiddleware,
     SyncStaticDiscovery,
 )
-from blacksmith.sd._sync.adapters.consul import _registry  # type: ignore
+from blacksmith.sd._sync.adapters.consul import _registry
 from blacksmith.service._sync.adapters.httpx import SyncHttpxTransport
 from django.test import override_settings
 from httpx import HTTPTransport
-from prometheus_client import CollectorRegistry  # type: ignore
+from prometheus_client import CollectorRegistry
 
 from dj_blacksmith.client._sync.client import (
     SyncClientProxy,
@@ -42,15 +42,15 @@ from tests.unittests.fixtures import (
 
 class FakeConsulTransport(SyncAbstractTransport):
     def __call__(
-        self, request: HTTPRequest, client_name: str, path: str, timeout: HTTPTimeout
+        self, req: HTTPRequest, client_name: str, path: str, timeout: HTTPTimeout
     ) -> HTTPResponse:
         return HTTPResponse(
             200,
             {},
             [
                 {
-                    "Address": f"{request.path['name']}",
-                    "ServiceAddress": f"{request.path['name']}",
+                    "Address": f"{req.path['name']}",
+                    "ServiceAddress": f"{req.path['name']}",
                     "ServicePort": 80,
                 }
             ],
@@ -60,7 +60,7 @@ class FakeConsulTransport(SyncAbstractTransport):
 def consul_blacksmith_cli(url: str, tok: str) -> SyncClientFactory[Any]:
     return SyncClientFactory(
         sd=SyncStaticDiscovery({("consul", "v1"): url}),
-        registry=_registry,  # type: ignore
+        registry=_registry,
         transport=FakeConsulTransport(),
     )
 
@@ -237,12 +237,12 @@ def test_build_metrics(params: dict[str, Any], prometheus_registry: CollectorReg
     metrics = build_metrics(params["settings"])
     assert isinstance(metrics, PrometheusMetrics)
     assert (
-        metrics.blacksmith_request_latency_seconds._kwargs["buckets"]  # type: ignore
+        metrics.blacksmith_request_latency_seconds._kwargs["buckets"]
         == params["expected_request_latency_seconds"]
     )
 
     assert (
-        metrics.blacksmith_cache_latency_seconds._kwargs["buckets"]  # type: ignore
+        metrics.blacksmith_cache_latency_seconds._kwargs["buckets"]
         == params["expected_blacksmith_cache_latency_seconds"]
     )
 
@@ -440,4 +440,4 @@ def test_client_proxy_header_injection(
     )
     cli = prox("dummy")
     resp = cli.dummies.get({"name": "foo"})
-    assert resp.raw_result.unwrap().headers == {"Foo": "Bar"}  # type: ignore
+    assert resp.raw_result.unwrap().headers == {"Foo": "Bar"}
