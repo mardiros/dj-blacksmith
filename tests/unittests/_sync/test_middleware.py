@@ -2,7 +2,7 @@ from typing import Any
 
 import pytest
 from blacksmith import CacheControlPolicy, PrometheusMetrics
-from prometheus_client import CollectorRegistry  # type: ignore
+from prometheus_client import CollectorRegistry
 
 from dj_blacksmith.client._sync.middleware import (
     SyncCircuitBreakerMiddlewareBuilder,
@@ -99,11 +99,8 @@ def test_build_cache(params: dict[str, Any]):
         cache._cache.connection_pool.connection_kwargs  # type: ignore
         == params["expected_redis"]
     )
-    assert cache._policy.__class__.__name__ == params["expected_policy"]  # type: ignore
-    assert (
-        cache._serializer.__class__.__name__  # type: ignore
-        == params["expected_serializer"]
-    )
+    assert cache._policy.__class__.__name__ == params["expected_policy"]
+    assert cache._serializer.__class__.__name__ == params["expected_serializer"]
 
 
 @pytest.mark.parametrize(

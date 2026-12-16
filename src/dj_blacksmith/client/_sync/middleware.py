@@ -56,7 +56,7 @@ class SyncHTTPCacheMiddlewareBuilder(SyncHTTPMiddlewareBuilder):
 
     def build(self) -> SyncHTTPCacheMiddleware:
         settings = self.settings["http_cache"]
-        cache = aioredis.from_url(settings["redis"])  # type: ignore
+        cache = aioredis.from_url(settings["redis"])
         policy = import_string(settings.get("policy", "blacksmith.CacheControlPolicy"))
         srlz = import_string(settings.get("serializer", "blacksmith.JsonSerializer"))
         return SyncHTTPCacheMiddleware(

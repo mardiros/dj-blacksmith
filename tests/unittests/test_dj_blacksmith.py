@@ -10,7 +10,7 @@ from dj_blacksmith.client._async.client import AsyncClientProxy, AsyncDjBlacksmi
 def test_import():
     # test that the app testapp has loaded its resource while ready
 
-    clients: dict[str, Any] = dict(registry.clients)  # type: ignore
+    clients: dict[str, Any] = dict(registry.clients)
     assert list(clients.keys()) == ["dummy"]
     assert list(clients["dummy"].keys()) == ["dummies"]
     dummies: ApiRoutes = clients["dummy"]["dummies"]

@@ -1,6 +1,6 @@
 from typing import Any
 
-import prometheus_client  # type: ignore
+import prometheus_client
 import pytest
 from blacksmith import (
     AsyncClientFactory,
@@ -18,7 +18,7 @@ from .fixtures import AsyncDummyTransport, SyncDummyTransport
 @pytest.fixture(autouse=True)
 def cleanup_prometheus():
     yield
-    metrics._prom_metrics = None  # type: ignore
+    metrics._prom_metrics = None
 
 
 @pytest.fixture
